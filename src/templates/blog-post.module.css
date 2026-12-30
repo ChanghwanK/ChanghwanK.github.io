@@ -72,8 +72,8 @@
 .content {
   font-family: var(--font-sans);
   /* 크기·굵기·줄 높이는 홈 자기소개(profile-header.module.css .introText)와 같은 값이다. 한쪽을 바꾸면 함께 바꾼다. */
-  line-height: 1.625;
-  font-size: 1.125rem;
+  line-height: 1.7;
+  font-size: 1.0625rem;
   font-weight: 400;
   color: var(--text-prose);
   word-break: keep-all;
@@ -81,7 +81,7 @@
 
 .content p {
   max-width: 100%;
-  margin-bottom: 1.125rem;
+  margin-bottom: 1.0625rem;
 }
 
 .content h1 {
@@ -96,7 +96,7 @@
 
 .content h2 {
   font-family: var(--font-sans);
-  font-size: 1.875rem;
+  font-size: 1.59375rem;
   font-weight: 700;
   color: var(--text-h2);
   margin-top: 3.5rem;
@@ -107,7 +107,7 @@
 
 .content h3 {
   font-family: var(--font-sans);
-  font-size: 1.625rem;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--text-h3);
   margin-top: 1.0625rem;
@@ -172,7 +172,7 @@
   padding-left: 2.125rem;
   /* 목록이 끝난 뒤 다음 문단과의 간격은 문단 사이 간격(.content p)과 같아야 한다.
      더 넓으면 목록 뒤 문단이 다른 덩어리처럼 떨어져 보인다. */
-  margin-bottom: 1.125rem;
+  margin-bottom: 1.0625rem;
 }
 
 .content ul li,
@@ -208,7 +208,7 @@
   border-left: 3px solid var(--border-accent);
   color: var(--text-emphasis);
   font-weight: 400;
-  line-height: 1.625;
+  line-height: 1.7;
 }
 
 .content blockquote p {
@@ -672,14 +672,6 @@
 
   .title {
     font-size: 1.75rem;
-  }
-
-  .content h2 {
-    font-size: 1.625rem;
-  }
-
-  .content h3 {
-    font-size: 1.375rem;
   }
 
   /* 칸이 많은 표는 화면보다 넓어진다. 페이지 전체가 아니라 표 안에서만 가로로 스크롤되게 한다. */

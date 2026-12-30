@@ -30,8 +30,8 @@
   min-width: 0;
   /* 글 본문의 링크와 같은 색·크기다. */
   color: var(--text-link);
-  font-size: 1.125rem;
-  line-height: 1.625;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   /* 좁은 화면에서 한글 제목이 단어 중간에서 끊기지 않게 어절 단위로 줄을 바꾼다. */
   word-break: keep-all;
 }
