@@ -32,8 +32,11 @@ const countFrontmatterLines = markdownNode => {
 
 // 사이트는 data-theme 속성으로 라이트/다크를 런타임에 바꾼다. SVG에 색이 박히므로
 // 테마별로 한 벌씩 만들고 CSS로 하나만 보인다 (display:none이라 스크린 리더도 하나만 읽는다).
-const renderFigure = (lightSvg, darkSvg) =>
-  `<figure class="mermaid-diagram">` +
+// 원본 폭은 CSS가 좁은 화면에서 글자가 읽히는 최소 폭을 계산하는 데 쓴다 (blog-post.module.css).
+const renderFigure = (lightSvg, darkSvg, width) =>
+  `<figure class="mermaid-diagram" style="--diagram-width:${Math.ceil(
+    width
+  )}px">` +
   `<div class="mermaid-diagram-light">${lightSvg}</div>` +
   `<div class="mermaid-diagram-dark">${darkSvg}</div>` +
   `</figure>`
@@ -75,7 +78,11 @@ module.exports = async ({ markdownAST, markdownNode }) => {
     }
 
     node.type = "html"
-    node.value = renderFigure(light.value.svg, dark.value.svg)
+    node.value = renderFigure(
+      light.value.svg,
+      dark.value.svg,
+      light.value.width
+    )
     delete node.lang
     delete node.meta
   })

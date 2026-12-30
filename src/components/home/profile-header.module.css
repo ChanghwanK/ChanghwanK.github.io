@@ -45,11 +45,11 @@
 /* 소개 문단의 제목이다. 본문과 같은 크기로 두고 굵기로만 위계를 만든다.
    좁은 화면에서 두 줄로 꺾여도 마지막 어절만 홀로 남지 않게 줄 길이를 고르게 나눈다. */
 .introHeading {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.25rem;
   color: var(--text-h2);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 700;
-  line-height: 1.7;
+  line-height: 1.625;
   word-break: keep-all;
   text-wrap: balance;
 }
@@ -57,16 +57,16 @@
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 1.0625rem;
+  gap: 1rem;
 }
 
 /* 글 본문(blog-post.module.css .content)과 같은 크기·굵기로 맞춰, 홈과 글에서 같은 글자로 읽히게 한다. */
 .introText {
   margin: 0;
   color: var(--text-body);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.625;
   word-break: keep-all;
 }
 

@@ -11,7 +11,7 @@
   --line-height-normal: 1.5;
   --size-content: 760px;
   /* 홈, 글 목록, 글 본문이 함께 쓰는 폭. 같아야 페이지를 옮겨도 왼쪽 시작선이 그대로다. */
-  --size-column: 780px;
+  --size-column: 800px;
   /* 본문을 화면 가운데에서 왼쪽으로 옮기는 거리. 좁은 화면에서는 왼쪽 여백이 0에서 멈춰 밖으로 나가지 않는다. */
   --column-shift: 60px;
   --column-margin-left: max(
@@ -96,7 +96,7 @@
   --text-emphasis: #ada584;
   --text-secondary: #96907a;
   --text-dim: #857f6b;
-  --text-muted: #746e5c;
+  --text-muted: #857f6b;
   --text-faint: #625d4d;
   --text-ghost: #514c3f;
   --text-whisper: #403c31;

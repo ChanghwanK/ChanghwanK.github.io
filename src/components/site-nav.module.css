@@ -6,7 +6,7 @@
 
 .link {
   color: var(--text-link);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   text-decoration: none;
   transition: color 0.15s ease;
 }

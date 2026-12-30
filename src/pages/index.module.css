@@ -15,9 +15,9 @@
 .sectionLabel {
   margin: 0;
   color: var(--text-h2);
-  font-size: 1.59375rem;
+  font-size: 1.875rem;
   font-weight: 700;
-  line-height: 1.7rem;
+  line-height: 1.3;
 }
 
 /* 최근 글 목록 끝에서 전체 목록으로 넘어가는 링크. 목록 날짜와 같은 오른쪽 끝선에 맞춘다. */
@@ -39,5 +39,10 @@
 @media (max-width: 600px) {
   .darkPage {
     padding: 2rem 1.25rem 4.5rem;
+  }
+
+  /* 모바일에서 줄어드는 블로그 이름보다 커지지 않게 한다. */
+  .sectionLabel {
+    font-size: 1.25rem;
   }
 }
