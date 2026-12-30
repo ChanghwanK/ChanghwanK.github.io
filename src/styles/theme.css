@@ -24,6 +24,7 @@
   --bg-elevated: #f1f3f5;
   --bg-card: #e9ecef;
   --bg-code: #f1f3f5;
+  --bg-inline-code: rgba(135, 131, 120, 0.15);
 
   /* Borders */
   --border-subtle: #ececec;
@@ -42,6 +43,8 @@
   --text-h4: #000000;
   --text-strong: #000000;
   --text-code: #000000;
+  /* 노션 인라인 코드의 붉은색(#eb5757)은 이 배경에서 대비가 3:1이라, 4.5:1을 넘는 진한 색을 쓴다. */
+  --text-inline-code: #c4372f;
 
   /* Text: body and muted */
   --text-body: #000000;
@@ -71,6 +74,7 @@
   --bg-elevated: #1e1a14;
   --bg-card: #221d16;
   --bg-code: #201b14;
+  --bg-inline-code: rgba(135, 131, 120, 0.15);
 
   /* Borders */
   --border-subtle: #241f18;
@@ -89,6 +93,7 @@
   --text-h4: #bfb8a4;
   --text-strong: #eae5d8;
   --text-code: #cfc8b6;
+  --text-inline-code: #e8736c;
 
   /* Text: body and muted */
   --text-body: #a8a08c;
