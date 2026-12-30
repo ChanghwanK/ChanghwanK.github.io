@@ -16,11 +16,14 @@ body {
   color: var(--text-body);
   font-family: var(--font-sans);
   font-weight: 300;
-  /* macOS 기본(auto)은 획을 두껍게 그려 #343a40 글자가 한 단계 굵어 보인다.
-     회색조 안티앨리어싱으로 얇게 그린다. Windows·Linux에는 적용되지 않는다. */
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* macOS 기본(auto)은 획을 두껍게 그린다. 라이트에서는 그 또렷함을 쓰고,
+   어두운 배경의 밝은 글자는 번져 보이므로 다크에서만 얇게 그린다. */
+[data-theme="dark"] body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1,

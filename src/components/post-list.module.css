@@ -30,7 +30,7 @@
   min-width: 0;
   color: var(--text-code);
   font-size: 1rem;
-  /* 글 본문(blog-post.module.css .content)과 같은 굵기다. #343a40 글자에서 350 이하는 획이 흐려 보인다. */
+  /* 글 본문(blog-post.module.css .content)과 같은 굵기다. */
   font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.5;
@@ -49,6 +49,7 @@
 .date {
   flex-shrink: 0;
   color: var(--text-faint);
+  font-family: var(--font-mono);
   font-size: 0.85rem;
   font-weight: 400;
   font-variant-numeric: tabular-nums;

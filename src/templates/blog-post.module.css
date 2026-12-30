@@ -2,8 +2,8 @@
 .darkPage {
   /* 브레드크럼과 본문이 같은 세로선에 맞아야 하므로 폭은 한 곳에서만 정한다. */
   /* 홈 목록(blog-list .container)과 같은 폭이라 홈에서 글로 넘어가도 왼쪽 시작선이 그대로다. */
-  --post-width: 608px;
-  /* 그림은 글보다 넓게 들어간다. 글은 읽기 좋은 폭을 지키고, 다이어그램은 글자가 읽힐 만큼 커야 하기 때문이다.
+  --post-width: var(--size-column);
+  /* 그림의 최대 폭. 본문 폭(--size-column)과 같아 그림이 본문 양 끝선에 맞는다.
      gatsby-config.ts의 gatsby-remark-images maxWidth와 같은 값이어야 한다. */
   --figure-wide-width: 780px;
 
@@ -17,7 +17,7 @@
 /* ─── Article ────────────────────────────────────────────────── */
 .article {
   max-width: var(--post-width);
-  margin: 0 auto;
+  margin: 0 auto 0 var(--column-margin-left);
   color: var(--text-body);
 }
 
@@ -30,12 +30,11 @@
 }
 
 .title {
-  font-size: 1.75rem;
-  font-weight: 450;
+  font-size: 2.125rem;
+  font-weight: 800;
   color: var(--text-display);
   margin-bottom: 0;
-  line-height: 1.25;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
 }
 
 .subtitle {
@@ -58,6 +57,7 @@
 }
 
 .date {
+  font-family: var(--font-mono);
   white-space: nowrap;
 }
 
@@ -69,10 +69,9 @@
 /* ─── Content (prose) ────────────────────────────────────────── */
 .content {
   font-family: var(--font-sans);
-  /* 크기·굵기·줄 높이는 홈 자기소개(profile-header.module.css .introText)와 같은 값이다. 한쪽을 바꾸면 함께 바꾼다.
-     글자 색을 순수 검정보다 옅은 #343a40으로 두므로 굵기는 400이어야 획이 흐려 보이지 않는다. */
+  /* 크기·굵기·줄 높이는 홈 자기소개(profile-header.module.css .introText)와 같은 값이다. 한쪽을 바꾸면 함께 바꾼다. */
   line-height: 1.7;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 400;
   color: var(--text-prose);
   word-break: keep-all;
@@ -80,14 +79,13 @@
 
 .content p {
   max-width: 100%;
-  margin-bottom: 0.8rem;
+  margin-bottom: 1.0625rem;
 }
 
 .content h1 {
   font-family: var(--font-sans);
   font-size: 1.9rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
   color: var(--text-h1);
   margin-top: 2.5rem;
   margin-bottom: 1rem;
@@ -96,22 +94,22 @@
 
 .content h2 {
   font-family: var(--font-sans);
-  font-size: 1.65rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: 1.59375rem;
+  font-weight: 700;
   color: var(--text-h2);
-  margin-top: 2.25rem;
-  margin-bottom: 0.75rem;
-  line-height: 1.35;
+  margin-top: 1.59375rem;
+  margin-bottom: 1.59375rem;
+  line-height: 1.7rem;
 }
 
 .content h3 {
   font-family: var(--font-sans);
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.4875rem;
+  font-weight: 700;
   color: var(--text-h3);
-  margin-top: 2rem;
-  margin-bottom: 0.6rem;
+  margin-top: 1.0625rem;
+  margin-bottom: 1.0625rem;
+  line-height: 1.7rem;
 }
 
 /* 헤딩 바로 아래에 하위 헤딩이 오면 섹션 구분용 margin-top이 그대로 남아 둘이 떨어져 보인다. */
@@ -141,7 +139,8 @@
 }
 
 .content h4 {
-  font-weight: 600;
+  font-size: 1.275rem;
+  font-weight: 700;
 }
 
 .content a {
@@ -158,8 +157,7 @@
 
 .content strong,
 .content b {
-  /* 강조는 본문(400)보다 확실히 굵어야 한다. antialiased에서는 450 정도의 차이는 본문과 거의 구분되지 않는다. */
-  font-weight: 550;
+  font-weight: 700;
   color: var(--text-strong);
 }
 
@@ -170,18 +168,14 @@
 .content ul,
 .content ol {
   /* 마커는 이 패딩 안에 걸린다. 패딩이 작으면 마커가 문단 왼쪽 선에 붙어 목록이 본문과 구분되지 않는다. */
-  padding-left: 1.5rem;
-  /* 목록이 끝난 뒤 다음 문단과의 간격은 문단 사이 간격(.content p, 0.8rem)과 같아야 한다.
+  padding-left: 2.125rem;
+  /* 목록이 끝난 뒤 다음 문단과의 간격은 문단 사이 간격(.content p)과 같아야 한다.
      더 넓으면 목록 뒤 문단이 다른 덩어리처럼 떨어져 보인다. */
-  margin-bottom: 0.8rem;
+  margin-bottom: 1.0625rem;
 }
 
 .content ul li,
 .content ol li {
-  /* 항목 간격이 항목 안 줄 간격보다 커야 여러 줄짜리 항목의 경계가 읽힌다.
-     줄 높이(1.75)가 이미 줄마다 약 11px의 여백을 주므로, 그 위에 0.3rem만 더해도 경계가 구분된다. */
-  margin-bottom: 0.3rem;
-  padding-left: 0.2rem;
   color: var(--text-prose);
 }
 
@@ -191,32 +185,21 @@
 
 .content li > ul,
 .content li > ol {
-  margin-top: 0.3rem;
+  margin-top: 0;
   margin-bottom: 0;
 }
 
-/* 문단 바로 뒤의 목록은 그 문단의 연장이므로 문단 아래 여백(0.8rem)을 조금 당겨 붙인다(간격 약 0.55rem).
-   다만 항목 사이 간격보다는 넓어야 한다. 그보다 좁으면 첫 항목이 도입 문단에 붙어 목록의 시작이 흐려진다. */
-.content p + ul,
-.content p + ol {
-  margin-top: -0.25rem;
-}
-
-/* 목록 위 간격은 앞 요소와 무관하게 1rem으로 맞춘다. 아래 여백이 1.5rem인 블록 뒤에서는 그만큼 더 당긴다.
+/* 목록 위 간격은 앞 요소와 무관하게 1rem 안팎으로 맞춘다. 아래 여백이 1.5rem인 표 뒤에서는 그만큼 당긴다.
    제목 뒤는 제외한다: 제목의 아래 여백은 뒤따르는 내용이 문단이든 목록이든 같아야 한다. */
-.content :global(.shiki-code-block) + ul,
-.content :global(.shiki-code-block) + ol,
-.content blockquote + ul,
-.content blockquote + ol,
 .content table + ul,
 .content table + ol {
   margin-top: -0.5rem;
 }
 
 .content blockquote {
-  margin: 1.5rem 0;
-  padding: 0 0 0 1rem;
-  border-left: 2px solid var(--border-strong);
+  margin: 1.0625rem 0;
+  padding: 0 0 0 15px;
+  border-left: 3px solid var(--border-strong);
   color: var(--text-emphasis);
   font-weight: 400;
   line-height: 1.7;
@@ -238,7 +221,7 @@
   margin: 0 0.15em;
   border-radius: 6px;
   font-weight: 400;
-  font-size: 0.85em;
+  font-size: 0.9em;
   font-family: var(--font-mono);
   /* 긴 경로가 줄바꿈될 때 기본값(slice)은 테두리를 잘라 상자가 열린 채 다음 줄로 넘어간다. */
   -webkit-box-decoration-break: clone;
@@ -332,7 +315,7 @@
 /* shiki code block (빌드타임 렌더링, 라이트/다크 이중 테마) */
 .content :global(.shiki-code-block) {
   position: relative;
-  margin: 1.5rem 0;
+  margin: 1.0625rem 0;
 }
 
 .content :global(.shiki-code-block) :global(pre.shiki) {
@@ -345,6 +328,7 @@
 .content :global(.shiki-code-block) :global(pre.shiki code) {
   display: block;
   white-space: pre;
+  line-height: 1.38125rem;
   counter-reset: line;
 }
 
@@ -578,17 +562,22 @@
      중앙 기준 고정 오프셋이면 본문 폭을 바꾸거나 화면이 좁아질 때 목차가 화면 밖으로 잘린다.
      폭은 본문 오른쪽에 남는 공간만큼만 쓰고(최대 260px), 하한(200px) 아래로는 아래 미디어쿼리가 숨긴다.
      왼쪽 위 구석은 홈 아이콘 자리라 목차는 오른쪽에 둔다. */
-  --toc-gap: 194px;
+  --toc-gap: 72px;
   --toc-edge-margin: 1rem;
   --toc-width: clamp(
     200px,
-    calc(50% - var(--post-width) / 2 - var(--toc-gap) - var(--toc-edge-margin)),
+    calc(
+      50% - var(--post-width) / 2 + var(--column-shift) - var(--toc-gap) -
+        var(--toc-edge-margin)
+    ),
     260px
   );
 
   position: fixed;
   top: 140px;
-  left: calc(50% + var(--post-width) / 2 + var(--toc-gap));
+  left: calc(
+    50% + var(--post-width) / 2 - var(--column-shift) + var(--toc-gap)
+  );
   width: var(--toc-width);
   opacity: 0;
   visibility: hidden;
@@ -676,10 +665,9 @@
   border-left-color: var(--toc-marker-active);
 }
 
-/* 1424px = 2 * (본문 절반 304 + 간격 194 + 목차 하한 200 + 여백 14).
-   간격 194는 넓은 그림이 940px이던 때(본문 밖으로 130px 넘어옴) 목차와 64px 떨어지게 잡은 값이다. 지금(780px, 86px 넘어옴)은 108px 떨어진다.
-   이보다 좁으면 목차가 하한 폭으로도 본문 오른쪽에 들어가지 않는다. --post-width나 --toc-gap을 바꾸면 함께 고친다. */
-@media (max-width: 1424px) {
+/* 1236px = 2 * (본문 절반 390 - 왼쪽 이동 60 + 간격 72 + 목차 하한 200 + 여백 16).
+   이보다 좁으면 목차가 하한 폭으로도 본문 오른쪽에 들어가지 않는다. --size-column, --column-shift, --toc-gap을 바꾸면 함께 고친다. */
+@media (max-width: 1236px) {
   .toc {
     display: none;
   }

@@ -5,13 +5,22 @@
     BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic",
     sans-serif;
   --font-serif: var(--font-sans);
-  --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
+  /* Roboto Mono에 없는 글자 중 상자 그리기 문자(─│┌)는 OS 고정폭 폰트가, 한글은 Pretendard가 그린다. */
+  --font-mono: "Roboto Mono Variable", SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", "Pretendard Variable", monospace;
   --line-height-normal: 1.5;
   --size-content: 760px;
+  /* 홈, 글 목록, 글 본문이 함께 쓰는 폭. 같아야 페이지를 옮겨도 왼쪽 시작선이 그대로다. */
+  --size-column: 780px;
+  /* 본문을 화면 가운데에서 왼쪽으로 옮기는 거리. 좁은 화면에서는 왼쪽 여백이 0에서 멈춰 밖으로 나가지 않는다. */
+  --column-shift: 60px;
+  --column-margin-left: max(
+    0px,
+    calc(50% - var(--size-column) / 2 - var(--column-shift))
+  );
 
-  /* 옅은 웜 화이트 바탕 위에 회색 요소로 깊이를 구분한다. */
-  --bg-page: #fcfcfb;
+  /* 흰 바탕 위에 회색 요소로 깊이를 구분한다. */
+  --bg-page: #ffffff;
   --bg-elevated: #f1f3f5;
   --bg-card: #e9ecef;
   --bg-code: #f1f3f5;
@@ -26,19 +35,19 @@
   --border-blockquote: #d4d4d4;
 
   /* Text: display and headings */
-  --text-display: #343a40;
-  --text-primary: #343a40;
-  --text-h1: #343a40;
-  --text-h2: #343a40;
-  --text-h3: #343a40;
-  --text-h4: #343a40;
-  --text-strong: #343a40;
-  --text-code: #343a40;
+  --text-display: #000000;
+  --text-primary: #000000;
+  --text-h1: #000000;
+  --text-h2: #000000;
+  --text-h3: #000000;
+  --text-h4: #000000;
+  --text-strong: #000000;
+  --text-code: #000000;
 
   /* Text: body and muted */
-  --text-body: #343a40;
-  --text-prose: #343a40;
-  --text-emphasis: #343a40;
+  --text-body: #000000;
+  --text-prose: #000000;
+  --text-emphasis: #000000;
   --text-secondary: #555555;
   --text-dim: #666666;
   --text-muted: #767676;

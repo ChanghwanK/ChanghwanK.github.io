@@ -6,10 +6,9 @@
   padding: 3rem 1.5rem 5rem;
 }
 
-/* 제목과 날짜가 한 줄에 놓이는 목록이라 폭이 넓으면 둘 사이가 벌어져 한 줄로 읽히지 않는다. */
 .container {
-  max-width: 608px;
-  margin: 0 auto;
+  max-width: var(--size-column);
+  margin: 0 auto 0 var(--column-margin-left);
 }
 
 /* 화면에는 보이지 않고 화면 낭독기에는 읽히는 제목. display:none은 낭독기에서도 사라지므로 쓰지 않는다. */

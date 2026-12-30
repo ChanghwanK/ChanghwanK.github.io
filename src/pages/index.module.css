@@ -7,8 +7,8 @@
 }
 
 .container {
-  max-width: 608px;
-  margin: 0 auto;
+  max-width: var(--size-column);
+  margin: 0 auto 0 var(--column-margin-left);
 }
 
 /* 프로필 아래 곁들이는 구획이라 작고 흐린 라벨로 둔다. */
