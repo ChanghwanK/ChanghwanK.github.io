@@ -100,7 +100,8 @@
   font-weight: 700;
   color: var(--text-h2);
   margin-top: 3.5rem;
-  margin-bottom: 1.59375rem;
+  /* 제목이 뒤따르는 글에 딸려 보이도록 아래 간격을 위보다 좁게 둔다. */
+  margin-bottom: 1.25rem;
   line-height: 1.3;
 }
 
@@ -110,7 +111,7 @@
   font-weight: 700;
   color: var(--text-h3);
   margin-top: 1.0625rem;
-  margin-bottom: 1.0625rem;
+  margin-bottom: 1.125rem;
   line-height: 1.3;
 }
 
@@ -194,6 +195,11 @@
 .content table + ul,
 .content table + ol {
   margin-top: -0.5rem;
+}
+
+/* 목록의 기본 위 여백이 제목의 아래 여백보다 커서, 두면 제목 뒤 목록만 더 떨어진다. */
+.content :is(h1, h2, h3, h4) + :is(ul, ol) {
+  margin-top: 0;
 }
 
 .content blockquote {
