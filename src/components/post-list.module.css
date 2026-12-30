@@ -17,7 +17,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 0.55rem 0;
+  padding: 0.3rem 0;
   color: inherit;
   text-decoration: none;
 }
@@ -28,40 +28,35 @@
 
 .postTitle {
   min-width: 0;
-  color: var(--text-code);
-  font-size: 1rem;
-  /* 글 본문(blog-post.module.css .content)과 같은 굵기다. */
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.5;
+  /* 글 본문의 링크와 같은 색·크기다. */
+  color: var(--text-link);
+  font-size: 1.0625rem;
+  line-height: 1.7;
   /* 좁은 화면에서 한글 제목이 단어 중간에서 끊기지 않게 어절 단위로 줄을 바꾼다. */
   word-break: keep-all;
 }
 
-/* 색은 그대로 두고 밑줄만 긋는다. 한 줄 목록에서 색까지 바뀌면 hover한 줄만 튀어 보인다.
-   밑줄을 글자 아래(under)로 내려 한글 받침과 겹치지 않게 한다. */
 .postLink:hover .postTitle {
-  text-decoration: underline from-font var(--text-dim);
-  text-underline-position: under;
+  color: var(--text-link-hover);
+  text-decoration: underline;
 }
 
 /* 날짜는 오른쪽 끝에 붙이고 자릿수를 고정폭으로 맞춰, 위아래 날짜의 끝선이 가지런하게 한다. */
 .date {
   flex-shrink: 0;
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 400;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-/* 읽는 시간은 제목에 딸린 보조 정보라 날짜보다 작고 흐리게 둔다. 제목 hover 밑줄이 여기까지 이어지지 않게 끊는다. */
+/* 읽는 시간은 제목에 딸린 보조 정보라 날짜와 같은 회색으로 둔다. 제목 hover 밑줄이 여기까지 이어지지 않게 끊는다. */
 .readingTime {
   display: inline-block;
   margin-left: 0.5rem;
-  color: var(--text-ghost);
-  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -76,38 +71,19 @@
   text-transform: uppercase;
 }
 
-/* ─── Compact ────────────────────────────────────────────────── */
-.compact .postLink {
-  padding: 0.45rem 0;
-}
-
-.compact .postTitle {
-  font-size: 0.95rem;
-}
-
-.compact .date {
-  font-size: 0.8rem;
-}
-
 /* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 600px) {
   .postLink {
     gap: 1rem;
   }
 
+  /* 17px로 두면 짧은 제목에서도 읽는 시간만 다음 줄로 떨어진다. */
   .postTitle {
     font-size: 0.95rem;
   }
 
-  .date {
+  .date,
+  .readingTime {
     font-size: 0.8rem;
-  }
-
-  .compact .postTitle {
-    font-size: 0.9rem;
-  }
-
-  .compact .date {
-    font-size: 0.75rem;
   }
 }

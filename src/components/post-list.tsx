@@ -38,14 +38,10 @@ const PostListItem = ({ post }: { post: PostListNode }) => {
 
 interface PostListProps {
   posts: PostListNode[]
-  // 홈의 최근 글처럼 프로필 아래 곁들이는 목록은 글자를 한 단계 줄여 프로필보다 앞서 읽히지 않게 한다.
-  compact?: boolean
 }
 
-const PostList = ({ posts, compact = false }: PostListProps) => (
-  <ul
-    className={`${styles.postList} ${compact ? styles.compact : ""}`.trim()}
-  >
+const PostList = ({ posts }: PostListProps) => (
+  <ul className={styles.postList}>
     {posts.length === 0 ? (
       <li className={styles.emptyState}>아직 공개된 포스트가 없습니다.</li>
     ) : (

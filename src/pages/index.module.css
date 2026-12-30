@@ -11,28 +11,28 @@
   margin: 0 auto 0 var(--column-margin-left);
 }
 
-/* 프로필 아래 곁들이는 구획이라 작고 흐린 라벨로 둔다. */
+/* 글 본문의 섹션 제목(blog-post.module.css .content h2)과 같은 모양이다. */
 .sectionLabel {
   margin: 0;
-  color: var(--text-code);
-  font-size: 0.9rem;
-  font-weight: 500;
+  color: var(--text-h2);
+  font-size: 1.59375rem;
+  font-weight: 700;
+  line-height: 1.7rem;
 }
 
 /* 최근 글 목록 끝에서 전체 목록으로 넘어가는 링크. 목록 날짜와 같은 오른쪽 끝선에 맞춘다. */
 .moreLink {
   display: block;
   margin-top: 0.75rem;
-  color: var(--text-faint);
-  font-size: 0.8rem;
+  color: var(--text-link);
+  font-size: 0.875rem;
   text-align: right;
   text-decoration: none;
-  transition: color 0.15s ease;
 }
 
 .moreLink:hover {
-  color: var(--text-hover-strong);
-  text-decoration: none;
+  color: var(--text-link-hover);
+  text-decoration: underline;
 }
 
 /* ─── Responsive ─────────────────────────────────────────────── */

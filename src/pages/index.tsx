@@ -44,7 +44,7 @@ const Home = ({ data }: PageProps<HomeData>) => {
             linkedInUrl={linkedInUrl}
           />
           <h2 className={styles.sectionLabel}>Recent Posts</h2>
-          <PostList posts={data.allMarkdownRemark.nodes} compact />
+          <PostList posts={data.allMarkdownRemark.nodes} />
           <Link to="/blog" className={styles.moreLink}>
             all posts →
           </Link>
