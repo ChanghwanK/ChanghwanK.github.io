@@ -24,14 +24,13 @@
   --bg-elevated: #f1f3f5;
   --bg-card: #e9ecef;
   --bg-code: #f1f3f5;
-  --bg-inline-code: #eceef1;
 
   /* Borders */
   --border-subtle: #ececec;
   --border-base: #e2e2e2;
   --border-strong: #d4d4d4;
   --border-avatar: #e2e2e2;
-  --border-accent: #b0b0b0;
+  --border-accent: #a2a9b1;
   --border-blockquote: #d4d4d4;
 
   /* Text: display and headings */
@@ -58,8 +57,8 @@
   /* Text: interactive */
   --text-hover: #111111;
   --text-hover-strong: #000000;
-  --text-link: #2563eb;
-  --text-link-hover: #1d4ed8;
+  --text-link: #3366cc;
+  --text-link-hover: #3056a9;
 
   /* Status: 색이 곧 내용인 곳(장애 타임라인 등)에만 쓴다. 장식용으로 쓰지 않는다. */
   --status-danger: #b3261e;
@@ -72,7 +71,6 @@
   --bg-elevated: #1e1a14;
   --bg-card: #221d16;
   --bg-code: #201b14;
-  --bg-inline-code: #2b251c;
 
   /* Borders */
   --border-subtle: #241f18;

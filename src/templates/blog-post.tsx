@@ -1,5 +1,5 @@
 import * as React from "react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import { Link, graphql } from "gatsby"
 import type { PageProps, HeadProps } from "gatsby"
 import Layout from "../components/layout"
@@ -28,7 +28,6 @@ interface BlogPostData {
 
 // 목차는 "어디쯤 읽고 있는지"를 보여주는 용도라 섹션 단위(h2)까지만 담는다.
 // 깊이를 바꾸려면 하단 GraphQL 쿼리의 tableOfContents(maxDepth)를 수정한다 (쿼리에는 상수 보간이 불가).
-const TOC_REVEAL_SCROLL_Y = 300
 // 헤딩이 뷰포트 상단에서 이 거리 안으로 들어오면 "읽는 중"으로 본다.
 // 앵커 이동 직후 헤딩이 상단에 붙는 위치보다 넉넉해야 클릭한 항목이 바로 active가 된다.
 const ACTIVE_HEADING_OFFSET_PX = 120
@@ -93,7 +92,6 @@ const BlogPostTemplate = ({ data }: PageProps<BlogPostData>) => {
   const post = data.markdownRemark
   const { title, description, date, rawDate, tags } = post.frontmatter
   const { readingMinutes } = post.fields
-  const [tocVisible, setTocVisible] = useState(false)
   const tocListRef = useRef<HTMLElement>(null)
 
   const hasToc = (post.tableOfContents ?? "").trim().length > 0
@@ -107,7 +105,6 @@ const BlogPostTemplate = ({ data }: PageProps<BlogPostData>) => {
     const handleScroll = () => {
       if (frameId !== null) return
       frameId = window.requestAnimationFrame(() => {
-        setTocVisible(window.scrollY > TOC_REVEAL_SCROLL_Y)
         markActiveSection(tocSections)
         frameId = null
       })
@@ -128,9 +125,7 @@ const BlogPostTemplate = ({ data }: PageProps<BlogPostData>) => {
     <Layout>
       <div className={styles.darkPage}>
         {hasToc && (
-          <aside
-            className={`${styles.toc} ${tocVisible ? styles.tocVisible : ""}`}
-          >
+          <aside className={styles.toc}>
             <p className={styles.tocLabel}>목차</p>
             <nav
               ref={tocListRef}

@@ -5,16 +5,15 @@
 }
 
 .link {
-  color: var(--text-faint);
-  font-size: 0.95rem;
-  font-weight: 400;
+  color: var(--text-link);
+  font-size: 1.0625rem;
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
 .link:hover {
-  color: var(--text-hover-strong);
-  text-decoration: none;
+  color: var(--text-link-hover);
+  text-decoration: underline;
 }
 
 /* 현재 페이지는 색을 진하게 하고 밑줄을 글자 아래로 내려 한글 받침과 겹치지 않게 한다. */

@@ -1,20 +1,19 @@
 .tagList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* 누를 수 없는 표시라서 hover 효과 없이 옅은 테두리만 둔다. */
+/* 위키 문서의 분류처럼 상자 없이 세로선으로만 나눈다. */
 .tag {
-  margin: 0;
-  padding: 0.05rem 0.45rem;
-  border: 1px solid var(--border-base);
-  border-radius: 100px;
   color: var(--text-dim);
-  font-size: 0.7rem;
-  line-height: 1.5;
   white-space: nowrap;
+}
+
+.tag + .tag::before {
+  content: "|";
+  margin: 0 0.45rem;
+  color: var(--text-whisper);
 }
