@@ -3,7 +3,6 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"
 import "@fontsource-variable/roboto-mono/wght.css"
 import "./src/styles/theme.css"
 import "./src/styles/global.css"
-import "katex/dist/katex.min.css"
 import { applyTheme, getStoredTheme } from "./src/utils/theme"
 import { setupCodeCopyButtons } from "./src/utils/code-copy"
 

@@ -171,8 +171,11 @@ const BlogPostTemplate = ({ data }: PageProps<BlogPostData>) => {
 export const Head = ({ data }: HeadProps<BlogPostData>) => {
   const post = data.markdownRemark
   const image = post.frontmatter.thumbnail?.publicURL
+  const hasMath = post.html.includes('class="katex')
   return (
     <>
+      {/* 파일은 gatsby-node.ts의 onPostBootstrap이 복사한다. */}
+      {hasMath && <link rel="stylesheet" href="/katex/katex.min.css" />}
       <Seo
         title={post.frontmatter.title}
         description={post.frontmatter.description || post.excerpt}

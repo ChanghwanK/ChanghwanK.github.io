@@ -18,6 +18,26 @@ export const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] 
     `)
   }
 
+// 수식 CSS와 폰트는 번들에 넣지 않고 정적 파일로 둔다. Gatsby는 import한 CSS를 모든 페이지 HTML에 넣어서,
+// 수식이 없는 페이지까지 약 87KB(gzip)를 더 받게 된다. 수식이 있는 글만 blog-post.tsx의 Head에서 불러온다.
+export const onPostBootstrap: GatsbyNode["onPostBootstrap"] = () => {
+  const source = path.resolve("node_modules/katex/dist")
+  const target = path.resolve("public/katex")
+  fs.mkdirSync(path.join(target, "fonts"), { recursive: true })
+  fs.copyFileSync(
+    path.join(source, "katex.min.css"),
+    path.join(target, "katex.min.css")
+  )
+  fs.readdirSync(path.join(source, "fonts"))
+    .filter(name => name.endsWith(".woff2"))
+    .forEach(name =>
+      fs.copyFileSync(
+        path.join(source, "fonts", name),
+        path.join(target, "fonts", name)
+      )
+    )
+}
+
 export const onCreateNode: GatsbyNode["onCreateNode"] = ({
   node,
   actions,
