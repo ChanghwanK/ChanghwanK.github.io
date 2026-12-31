@@ -15,7 +15,7 @@ interface SitemapPage {
   lastmod?: string
 }
 
-const SITE_TITLE = `Gon' Figure It Out`
+const SITE_TITLE = `Changhwan Kim. Dev`
 
 const config: GatsbyConfig = {
   siteMetadata: {
@@ -24,8 +24,6 @@ const config: GatsbyConfig = {
     author: `@changhwanK`,
     siteUrl: `https://dev.k10n.me`,
     authorName: SITE_TITLE,
-    // 홈 자기소개 문단 위의 제목. 아바타 옆에는 authorName이 블로그 이름으로 보인다.
-    authorTagline: `머릿속의 물음표가 느낌표가 될 때까지`,
     authorRole: `DevOps Engineer`,
     authorHandle: `@changhwanK`,
     githubUrl: `https://github.com/changhwanK`,
@@ -150,7 +148,7 @@ const config: GatsbyConfig = {
       resolve: `gatsby-plugin-manifest`,
       options: {
         name: SITE_TITLE,
-        short_name: `Gon'`,
+        short_name: SITE_TITLE,
         start_url: `/`,
         background_color: `#fcfcfc`,
         theme_color: `#7026b9`,

@@ -1,11 +1,10 @@
 import * as React from "react"
-import { graphql } from "gatsby"
+import { Link, graphql } from "gatsby"
 import type { HeadProps, PageProps } from "gatsby"
 import Layout from "../components/layout"
 import ProfileHeader from "../components/home/profile-header"
 import PostList from "../components/post-list"
 import type { PostListNode } from "../components/post-list"
-import SiteNav from "../components/site-nav"
 import Seo from "../components/seo"
 import * as styles from "./index.module.css"
 
@@ -13,7 +12,6 @@ interface HomeData {
   site: {
     siteMetadata: {
       authorName: string
-      authorTagline: string
       authorBio: string
       authorIntro: string[]
       githubUrl: string
@@ -25,25 +23,28 @@ interface HomeData {
   }
 }
 
-// 홈은 프로필과 최근 글 몇 개만 싣고, 전체 글은 상단 메뉴의 Articles(/blog)에 둔다.
+// 홈은 소개와 최근 글 몇 개만 싣고, 전체 글은 "all articles" 링크로 /blog에 연결한다.
 // 개수는 쿼리의 limit과 같다. 페이지 쿼리는 변수를 받지 않아 상수를 쿼리 안에 넣을 수 없다.
 const Home = ({ data }: PageProps<HomeData>) => {
-  const { authorName, authorTagline, authorIntro, githubUrl, linkedInUrl } =
+  const { authorName, authorIntro, githubUrl, linkedInUrl } =
     data.site.siteMetadata
 
   return (
     <Layout>
       <div className={styles.darkPage}>
         <div className={styles.container}>
-          <SiteNav />
           <ProfileHeader
             name={authorName}
-            tagline={authorTagline}
             intro={authorIntro}
             githubUrl={githubUrl}
             linkedInUrl={linkedInUrl}
           />
-          <h2 className={styles.sectionLabel}>Recent Articles</h2>
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionLabel}>Articles</h2>
+            <Link to="/blog" className={styles.moreLink}>
+              all articles →
+            </Link>
+          </div>
           <PostList posts={data.allMarkdownRemark.nodes} />
         </div>
       </div>
@@ -67,7 +68,7 @@ export const Head = ({ data }: HeadProps<HomeData>) => (
   />
 )
 
-// 최근 글은 배포된 글(deploy)만 고른다. writing 글은 로컬에서 /blog 목록으로만 확인한다.
+// 배포된 글(deploy)만 고른다. writing 글은 로컬에서 /blog 목록으로만 확인한다.
 // gatsby-node.ts처럼 개발 환경에서 writing까지 넣으려면 createPage로 옮겨 context를 넘겨야 해서,
 // 홈의 단순함을 위해 이 차이를 받아들인다.
 export const query = graphql`
@@ -75,7 +76,6 @@ export const query = graphql`
     site {
       siteMetadata {
         authorName
-        authorTagline
         authorBio
         authorIntro
         githubUrl

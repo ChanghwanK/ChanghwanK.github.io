@@ -4,7 +4,7 @@ import type { PageProps } from "gatsby"
 import Layout from "../components/layout"
 import PostList from "../components/post-list"
 import type { PostListNode } from "../components/post-list"
-import SiteNav from "../components/site-nav"
+import SiteName from "../components/site-name"
 import Seo from "../components/seo"
 import * as styles from "./blog-list.module.css"
 
@@ -63,10 +63,8 @@ const BlogList = ({ data }: PageProps<BlogListData, BlogListPageContext>) => {
     <Layout>
       <div className={styles.darkPage}>
         <div className={styles.container}>
-          <SiteNav />
-          {/* 상단 메뉴의 "Articles" 밑줄이 이미 현재 페이지를 알려 주므로 화면에서는 감추고,
-              화면 낭독기와 검색엔진이 읽을 페이지 제목(h1)으로만 남긴다. */}
-          <h1 className={styles.visuallyHidden}>Articles</h1>
+          <SiteName />
+          <h1 className={styles.title}>Articles</h1>
           <PostList posts={posts.slice(0, visibleCount)} />
           {hasMore && <div ref={sentinelRef} aria-hidden="true" />}
         </div>

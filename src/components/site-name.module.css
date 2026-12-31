@@ -1,0 +1,31 @@
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 3.5rem;
+}
+
+.link {
+  color: var(--text-link);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--text-link-hover);
+  text-decoration: underline;
+}
+
+/* 홈의 "all articles" 링크(src/pages/index.module.css .moreLink)와 같은 모양이다. */
+.articlesLink {
+  font-size: 0.9375rem;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .bar {
+    margin-bottom: 2.5rem;
+  }
+}

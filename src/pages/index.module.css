@@ -1,9 +1,9 @@
 /* ─── Page root ─────────────────────────────────────────────── */
-/* 폭은 글 본문과 같고, 위쪽 여백은 글 목록(blog-list)과 같아 상단 메뉴의 높이가 그대로다. */
+/* 폭은 글 본문과 같다. 위에 이름 줄이 없어 제목이 화면 끝에 붙어 보이므로 다른 페이지보다 위를 더 띄운다. */
 .darkPage {
   min-height: 100vh;
   background: var(--bg-page);
-  padding: 3rem 1.5rem 5rem;
+  padding: 5rem 1.5rem 5rem;
 }
 
 .container {
@@ -11,9 +11,31 @@
   margin: 0 auto;
 }
 
+/* 전체 목록 링크는 글 날짜와 같은 오른쪽 끝선에 맞춘다. */
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.moreLink {
+  color: var(--text-link);
+  font-size: 0.9375rem;
+  font-weight: 300;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.moreLink:hover {
+  color: var(--text-link-hover);
+  text-decoration: underline;
+}
+
 /* 한 줄 소개와 같은 얇은 글씨로 두어 글 제목보다 먼저 읽히지 않게 한다. */
 .sectionLabel {
-  margin: 0 0 1.5rem;
+  margin: 0;
   color: var(--text-h2);
   font-size: 1.5rem;
   font-weight: 200;
@@ -23,7 +45,7 @@
 /* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 600px) {
   .darkPage {
-    padding: 2rem 1.25rem 4.5rem;
+    padding: 3rem 1.25rem 4.5rem;
   }
 
   .sectionLabel {

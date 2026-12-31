@@ -4,7 +4,7 @@ import type { PageProps, HeadProps } from "gatsby"
 import Layout from "../components/layout"
 import Seo from "../components/seo"
 import Comments from "../components/comments"
-import SiteNav from "../components/site-nav"
+import SiteName from "../components/site-name"
 import * as styles from "./blog-post.module.css"
 
 interface BlogPostData {
@@ -36,8 +36,7 @@ const BlogPostTemplate = ({ data }: PageProps<BlogPostData>) => {
     <Layout>
       <div className={styles.darkPage}>
         <article className={styles.article}>
-          {/* 홈·/blog와 같은 상단 메뉴를 같은 자리에 둬서, 세 페이지를 오가도 메뉴가 움직이지 않는다. */}
-          <SiteNav />
+          <SiteName showArticlesLink />
           <header className={styles.header}>
             <h1 className={styles.title}>{title}</h1>
             {/* description은 검색 결과용이라 길다. 화면에는 글 목록과 같은 짧은 부제를 쓴다. */}

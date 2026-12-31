@@ -36,7 +36,7 @@ content/posts/**/*.md → gatsby-source-filesystem → GraphQL → React 컴포�
 
 ### 라우팅
 
-- `/` — 홈: 상단 메뉴(Home · Articles) + 프로필 + Recent Articles 5개 (`src/pages/index.tsx`, 프로필은 `gatsby-config.ts`의 `siteMetadata`). 최근 글은 개발 환경에서도 `deploy` 글만 보인다.
+- `/` — 홈: 소개 + 최근 글 5개 + 전체 목록 링크 (`src/pages/index.tsx`, 프로필은 `gatsby-config.ts`의 `siteMetadata`). 개발 환경에서도 `deploy` 글만 보인다.
 - `/blog` — 전체 포스트 목록 (`src/templates/blog-list.tsx`, 무한 스크롤). 목록 한 줄 모양은 `src/components/post-list.tsx`를 홈과 공유한다.
 - `/about` — About 페이지 (`src/pages/about.js`)
 

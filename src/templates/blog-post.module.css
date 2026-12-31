@@ -10,7 +10,7 @@
   position: relative;
   min-height: 100vh;
   background: var(--bg-page);
-  /* 위쪽 여백은 홈·/blog(src/pages/index.module.css, blog-list.module.css)와 같아야 상단 메뉴 높이가 맞는다. */
+  /* 위쪽 여백은 /blog(blog-list.module.css)와 같다. */
   padding: 3rem 1.5rem 8rem;
 }
 
