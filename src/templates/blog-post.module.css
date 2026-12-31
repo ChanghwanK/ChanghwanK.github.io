@@ -171,6 +171,49 @@
   line-height: 0;
 }
 
+/* ─── 참고 목록 (remark 각주) ─── */
+/* 본문의 번호와 글 끝의 번호를 모두 [1] 모양으로 쓴다. */
+.content :global(.footnote-ref)::before {
+  content: "[";
+}
+
+.content :global(.footnote-ref)::after {
+  content: "]";
+}
+
+.content :global(.footnotes) hr {
+  margin: 2rem 0 1rem;
+  border-top-color: var(--text-display);
+}
+
+.content :global(.footnotes) ol {
+  padding-left: 0;
+  list-style: none;
+}
+
+.content :global(.footnotes) li {
+  position: relative;
+  margin: 0;
+  padding-left: 2.25rem;
+  font-size: 0.9rem;
+  line-height: 1.4rem;
+}
+
+/* remark는 되돌아가는 링크(↩)를 항목 끝에 붙인다. 화살표는 숨기고, 그 링크를 항목 앞의 번호로 보여 준다. */
+.content :global(.footnote-backref) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0;
+}
+
+.content :global(.footnote-backref)::before {
+  content: "[" counter(list-item) "]";
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.4rem;
+}
+
 .content ul,
 .content ol {
   /* 마커는 이 패딩 안에 걸린다. 패딩이 작으면 마커가 문단 왼쪽 선에 붙어 목록이 본문과 구분되지 않는다. */
