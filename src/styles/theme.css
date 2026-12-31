@@ -19,8 +19,8 @@
     calc(50% - var(--size-column) / 2 - var(--column-shift))
   );
 
-  /* 흰 바탕 위에 회색 요소로 깊이를 구분한다. */
-  --bg-page: #ffffff;
+  /* 옅은 회색 바탕 위에 더 진한 회색 요소로 깊이를 구분한다. */
+  --bg-page: #fafafa;
   --bg-elevated: #f1f3f5;
   --bg-card: #e9ecef;
   --bg-code: #f1f3f5;
@@ -44,7 +44,7 @@
   --text-strong: #000000;
   --text-code: #000000;
   /* 노션 인라인 코드의 붉은색(#eb5757)은 이 배경에서 대비가 3:1이라, 4.5:1을 넘는 진한 색을 쓴다. */
-  --text-inline-code: #c4372f;
+  --text-inline-code: #bf352d;
 
   /* Text: body and muted */
   --text-body: #000000;
@@ -52,7 +52,7 @@
   --text-emphasis: #000000;
   --text-secondary: #555555;
   --text-dim: #666666;
-  --text-muted: #767676;
+  --text-muted: #737373;
   --text-faint: #8a8a8a;
   --text-ghost: #9a9a9a;
   --text-whisper: #adadad;
