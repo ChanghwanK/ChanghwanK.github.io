@@ -12,12 +12,6 @@
   --size-content: 760px;
   /* 홈과 글 본문이 함께 쓰는 폭. 글 목록(/blog)은 따로 정한다(blog-list.module.css). */
   --size-column: 708px;
-  /* 본문을 화면 가운데에서 왼쪽으로 옮기는 거리. 좁은 화면에서는 왼쪽 여백이 0에서 멈춰 밖으로 나가지 않는다. */
-  --column-shift: 60px;
-  --column-margin-left: max(
-    0px,
-    calc(50% - var(--size-column) / 2 - var(--column-shift))
-  );
 
   /* 옅은 회색 바탕 위에 더 진한 회색 요소로 깊이를 구분한다. */
   --bg-page: #fcfcfc;
