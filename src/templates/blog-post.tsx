@@ -28,7 +28,7 @@ const BlogPostTemplate = ({ data }: PageProps<BlogPostData>) => {
   const { title, description, date, rawDate } = post.frontmatter
   const { readingMinutes } = post.fields
 
-  // 목차는 글의 구성을 미리 보여주는 용도라 섹션 단위(h2)까지만 담는다.
+  // 목차는 글의 구성을 미리 보여주는 용도라 ##와 ###까지 담고, ###는 한 단계 들여 쓴다.
   // 깊이를 바꾸려면 하단 GraphQL 쿼리의 tableOfContents(maxDepth)를 수정한다 (쿼리에는 상수 보간이 불가).
   const hasToc = (post.tableOfContents ?? "").trim().length > 0
 
@@ -112,7 +112,7 @@ export const query = graphql`
         }
       }
       excerpt
-      tableOfContents(maxDepth: 2)
+      tableOfContents(maxDepth: 3)
     }
   }
 `

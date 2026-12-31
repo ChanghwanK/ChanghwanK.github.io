@@ -577,8 +577,6 @@
 /* 목차는 글 앞에 한 번만 두고 본문과 함께 지나가게 한다. 화면에 고정하면 읽는 내내 시선을 끈다. */
 .toc {
   margin-bottom: 2rem;
-  padding-left: 1.25rem;
-  border-left: 1px solid var(--border-accent);
 }
 
 .toc ul {
@@ -594,6 +592,12 @@
 
 .toc li > p {
   margin: 0;
+}
+
+/* 출처 목록은 글의 흐름이 아니고 늘 맨 끝에 있어 목차에서 뺀다. 본문의 제목과 앵커는 그대로다. */
+.toc li:has(> a[href$="#references"]),
+.toc li:has(> p > a[href$="#references"]) {
+  display: none;
 }
 
 .toc ul ul {

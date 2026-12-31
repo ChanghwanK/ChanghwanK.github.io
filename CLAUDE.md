@@ -88,7 +88,7 @@ thumbnail: ./thumbnail.png
 | `src/components/layout.js` | 공통 레이아웃 (Header + main)                              |
 | `src/components/header.js` | 네비게이션 (Posts, About Me)                               |
 | `src/components/seo.js`    | OpenGraph/Twitter 메타 태그                                |
-| `src/templates/blog-post.js` | 목차(h2까지)를 글 앞에 한 번 표시 |
+| `src/templates/blog-post.js` | 목차(h3까지)를 글 앞에 한 번 표시 |
 
 ### 코드 하이라이팅
 
