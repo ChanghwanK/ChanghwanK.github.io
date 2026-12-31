@@ -4,7 +4,7 @@ import * as styles from "./post-list.module.css"
 
 // 홈(최근 글)과 /blog(전체 글)가 같은 목록을 쓴다. 두 쿼리는 이 모양대로 필드를 가져온다.
 export interface PostListNode {
-  fields: { slug: string; readingMinutes: number }
+  fields: { slug: string }
   frontmatter: {
     title: string
     subtitle: string | null
@@ -18,7 +18,7 @@ export interface PostListNode {
 // 한 줄에 들어가는 짧은 subtitle을 따로 둔다. 부제가 없는 글은 그 줄을 비우지 않고 생략한다.
 const PostListItem = ({ post }: { post: PostListNode }) => {
   const { title, subtitle, date, rawDate, status } = post.frontmatter
-  const { slug, readingMinutes } = post.fields
+  const { slug } = post.fields
 
   return (
     <li>
@@ -30,9 +30,9 @@ const PostListItem = ({ post }: { post: PostListNode }) => {
           )}
         </span>
         {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
-        <span className={styles.meta}>
-          <time dateTime={rawDate}>{date}</time> · {readingMinutes}분
-        </span>
+        <time className={styles.date} dateTime={rawDate}>
+          {date}
+        </time>
       </Link>
     </li>
   )

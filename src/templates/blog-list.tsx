@@ -95,7 +95,6 @@ export const query = graphql`
       nodes {
         fields {
           slug
-          readingMinutes
         }
         frontmatter {
           title

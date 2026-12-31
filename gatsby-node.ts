@@ -2,18 +2,14 @@ import fs from "fs"
 import path from "path"
 import { createFilePath } from "gatsby-source-filesystem"
 import type { GatsbyNode } from "gatsby"
-import { estimateReadingMinutes } from "./src/utils/reading-time"
 
-// 부제가 있는 글이 하나도 배포되지 않아도(= 추론할 값이 없어도) subtitle·readingMinutes 쿼리가 깨지지 않게
-// 두 필드의 타입만 명시하고 나머지는 계속 추론에 맡긴다.
+// 부제가 있는 글이 하나도 배포되지 않아도(= 추론할 값이 없어도) subtitle 쿼리가 깨지지 않게
+// 이 필드의 타입만 명시하고 나머지는 계속 추론에 맡긴다.
 export const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] =
   ({ actions }) => {
     actions.createTypes(`
       type MarkdownRemarkFrontmatter @infer {
         subtitle: String
-      }
-      type MarkdownRemarkFields @infer {
-        readingMinutes: Int!
       }
     `)
   }
@@ -49,7 +45,6 @@ export const onCreateNode: GatsbyNode["onCreateNode"] = ({
     const markdownNode = node as typeof node & {
       frontmatter: PostFrontmatter
       parent: string
-      rawMarkdownBody: string
     }
     const fileNode = getNode(markdownNode.parent) as
       | { absolutePath?: string }
@@ -67,12 +62,6 @@ export const onCreateNode: GatsbyNode["onCreateNode"] = ({
       node,
       name: `slug`,
       value: slug,
-    })
-
-    createNodeField({
-      node,
-      name: `readingMinutes`,
-      value: estimateReadingMinutes(markdownNode.rawMarkdownBody),
     })
   }
 }
