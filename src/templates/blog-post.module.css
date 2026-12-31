@@ -56,9 +56,9 @@
 .content {
   font-family: var(--font-sans);
   /* 크기·굵기·줄 높이는 홈 자기소개(profile-header.module.css .introText)와 같은 값이다. 한쪽을 바꾸면 함께 바꾼다. */
-  line-height: 1.7;
-  font-size: 1.0625rem;
-  font-weight: 400;
+  line-height: 1.7; /* 30.6px */
+  font-size: 1.125rem; /* 18px */
+  font-weight: 300;
   color: var(--text-prose);
   word-break: keep-all;
 }
@@ -180,6 +180,8 @@
   margin: 0;
   padding-left: 2.25rem;
   font-size: 0.9rem;
+  /* 작은 글자는 본문 굵기(300)로 두면 흐려 보인다. 표도 같다. */
+  font-weight: 400;
   line-height: 1.4rem;
 }
 
@@ -239,19 +241,16 @@
   padding: 0 0 0 15px;
   border-left: 3px solid var(--border-accent);
   color: var(--text-emphasis);
-  font-weight: 400;
-  line-height: 1.7;
 }
 
 .content blockquote p {
   margin-bottom: 0;
   color: var(--text-emphasis);
-  font-weight: 400;
 }
 
 /* 문장을 읽는 흐름이 끊기지 않게 상자와 색 없이 고정폭 글꼴로만 구분한다. */
 .content code {
-  font-weight: 400;
+  font-weight: inherit;
   font-size: 0.9em;
   font-family: var(--font-mono);
   /* 경로처럼 끊을 지점이 없는 긴 문자열은 좁은 화면에서 페이지 전체에 가로 스크롤을 만든다. 넘칠 때만 아무 데서나 끊는다. */
@@ -267,6 +266,7 @@
 .content pre code {
   /* 본문 크기를 따라 커지면 코드 한 줄이 상자를 넘쳐 가로 스크롤이 늘어난다. */
   font-size: 0.9rem;
+  font-weight: 400;
 }
 
 /* 그림은 본문 열을 가운데 기준으로 양쪽으로 넘어간다.
@@ -310,6 +310,7 @@
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
+  font-weight: 400;
   margin-bottom: 1.5rem;
 }
 

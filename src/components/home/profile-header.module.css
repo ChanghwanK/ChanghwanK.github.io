@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2.5rem;
 }
 
 /* 아이콘 칸(28px)은 클릭 영역이라 유지하되, 글리프(16px) 둘레 여백 6px을 음수 마진으로 상쇄해
@@ -18,22 +18,22 @@
   margin-right: -6px;
 }
 
-/* 홈에서 가장 큰 글자다. 굵기 대신 크기로만 소개 문단과 구분한다. */
+/* 홈에서 가장 크고 굵은 글자다. */
 .siteTitle {
   margin: 0;
   color: var(--text-h1);
-  font-size: 2.625rem;
-  font-weight: 300;
+  font-size: 2.375rem; /* 38px */
+  font-weight: 600;
   line-height: 1.1;
 }
 
-/* 글 본문(17px, 400)보다 크고 가늘게 둔다. 홈의 소개는 짧아서 본문만큼 진하면 빽빽해 보인다. */
+/* 글 본문(blog-post.module.css .content)과 같은 크기·굵기·줄 높이다. 한쪽을 바꾸면 함께 바꾼다. */
 .introText {
   margin: 0 0 0.875rem;
   color: var(--text-body);
-  font-size: 1.16875rem; /* 18.7px */
+  font-size: 1.125rem; /* 18px */
   font-weight: 300;
-  line-height: 1.636; /* 30.6px */
+  line-height: 1.7; /* 30.6px */
   word-break: keep-all;
 }
 
