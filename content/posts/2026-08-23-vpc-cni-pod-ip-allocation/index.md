@@ -1,13 +1,9 @@
 ---
 title: "Pod는 어떻게 VPC IP를 받는가"
+subtitle: "VPC CNI의 IP 할당 경로와 warm pool"
 description: "Pod 생성 순간 VPC CNI가 IP를 할당하는 경로를 kubelet, CRI, aws-cni 플러그인, ipamd, EC2 API 순서로 따라가며 warm pool 구조와 실패 지점을 정리합니다."
 date: 2026-08-23
 status: writing
-tags:
-  - Kubernetes
-  - AWS
-  - EKS
-  - Networking
 ---
 
 <aside>

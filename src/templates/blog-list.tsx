@@ -64,9 +64,9 @@ const BlogList = ({ data }: PageProps<BlogListData, BlogListPageContext>) => {
       <div className={styles.darkPage}>
         <div className={styles.container}>
           <SiteNav />
-          {/* 상단 메뉴의 "Posts" 밑줄이 이미 현재 페이지를 알려 주므로 화면에서는 감추고,
+          {/* 상단 메뉴의 "Articles" 밑줄이 이미 현재 페이지를 알려 주므로 화면에서는 감추고,
               화면 낭독기와 검색엔진이 읽을 페이지 제목(h1)으로만 남긴다. */}
-          <h1 className={styles.visuallyHidden}>Posts</h1>
+          <h1 className={styles.visuallyHidden}>Articles</h1>
           <PostList posts={posts.slice(0, visibleCount)} />
           {hasMore && <div ref={sentinelRef} aria-hidden="true" />}
         </div>
@@ -78,7 +78,7 @@ const BlogList = ({ data }: PageProps<BlogListData, BlogListPageContext>) => {
 // 프로필은 홈(/)에 있고 이 페이지는 글 목록만 싣는다. 검색 결과에서 무엇을 모아 둔 목록인지 보이도록 주제를 적는다.
 export const Head = () => (
   <Seo
-    title="Posts"
+    title="Articles"
     description="Kubernetes·Istio·AWS 플랫폼 엔지니어링을 다룬 글 전체 목록."
     pathname="/blog"
   />
@@ -99,7 +99,8 @@ export const query = graphql`
         }
         frontmatter {
           title
-          date(formatString: "YY. M. D.")
+          subtitle
+          date(formatString: "MMM YYYY")
           rawDate: date
           status
         }

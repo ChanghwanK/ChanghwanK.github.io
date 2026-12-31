@@ -23,8 +23,6 @@ description: "설명"
 date: YYYY-MM-DD
 status: writing # writing | deploy
 thumbnail: ./thumbnail.png # 선택 사항, 지정 시 같은 디렉터리에 파일 필요
-tags:
-  - Tag1
 ---
 ```
 

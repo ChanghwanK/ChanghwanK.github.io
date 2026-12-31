@@ -9,7 +9,7 @@ const SiteNav = () => (
       Home
     </Link>
     <Link to="/blog" className={styles.link} activeClassName={styles.active}>
-      Posts
+      Articles
     </Link>
   </nav>
 )

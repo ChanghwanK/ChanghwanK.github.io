@@ -1,12 +1,9 @@
 ---
 title: "왜 LEAST_REQUEST를 사용하고 있을까?"
+subtitle: "진행 중인 요청 수를 이용하는 Envoy의 로드밸런싱"
 description: "Envoy LEAST_REQUEST의 요청 선택 경로, P2C, active request 생명주기와 실패 조건을 살펴보고 현재 워크로드에 적합한지 검증하는 방법을 정리합니다."
 date: 2026-08-17
 status: writing
-tags:
-  - Envoy
-  - Istio
-  - Load Balancing
 ---
 
 <aside>

@@ -1,14 +1,20 @@
 /* ─── Page root ─────────────────────────────────────────────── */
-/* 홈(src/pages/index.module.css)과 같은 여백·폭이라 상단 메뉴로 오가도 메뉴와 목록의 위치가 그대로다. */
+/* 여백은 홈(src/pages/index.module.css)과 같아 상단 메뉴의 높이가 그대로다. */
 .darkPage {
   min-height: 100vh;
   background: var(--bg-page);
   padding: 3rem 1.5rem 5rem;
 }
 
+/* 읽는 글이 아니라 훑는 목록이라 본문 폭(--size-column)보다 조금 넓게 쓰고 화면 가운데에 둔다. */
 .container {
-  max-width: var(--size-column);
-  margin: 0 auto 0 var(--column-margin-left);
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* 소제목 없이 메뉴 바로 아래에 목록이 오므로 더 띄운다. margin은 메뉴의 아래 여백과 겹쳐 사라지므로 padding을 쓴다. */
+.container > ul {
+  padding-top: 2rem;
 }
 
 /* 화면에는 보이지 않고 화면 낭독기에는 읽히는 제목. display:none은 낭독기에서도 사라지므로 쓰지 않는다. */
@@ -28,5 +34,9 @@
 @media (max-width: 600px) {
   .darkPage {
     padding: 2rem 1.25rem 4.5rem;
+  }
+
+  .container > ul {
+    padding-top: 0.75rem;
   }
 }

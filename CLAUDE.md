@@ -36,7 +36,7 @@ content/posts/**/*.md → gatsby-source-filesystem → GraphQL → React 컴포�
 
 ### 라우팅
 
-- `/` — 홈: 상단 메뉴(Home · Posts) + 프로필 + Recent Posts 5개 (`src/pages/index.tsx`, 프로필은 `gatsby-config.ts`의 `siteMetadata`). 최근 글은 개발 환경에서도 `deploy` 글만 보인다.
+- `/` — 홈: 상단 메뉴(Home · Articles) + 프로필 + Recent Articles 5개 (`src/pages/index.tsx`, 프로필은 `gatsby-config.ts`의 `siteMetadata`). 최근 글은 개발 환경에서도 `deploy` 글만 보인다.
 - `/blog` — 전체 포스트 목록 (`src/templates/blog-list.tsx`, 무한 스크롤). 목록 한 줄 모양은 `src/components/post-list.tsx`를 홈과 공유한다.
 - `/about` — About 페이지 (`src/pages/about.js`)
 
@@ -49,12 +49,11 @@ content/posts/**/*.md → gatsby-source-filesystem → GraphQL → React 컴포�
 ```yaml
 ---
 title: "제목"
+subtitle: "글 목록에 보이는 짧은 부제"  # 선택
 description: "설명"
 date: YYYY-MM-DD
 status: deploy      # deploy | writing (deploy만 빌드/배포에 포함됨)
 thumbnail: ./thumbnail.png
-tags:
-  - Tag1
 ---
 ```
 
@@ -89,7 +88,7 @@ tags:
 | `src/components/layout.js` | 공통 레이아웃 (Header + main)                              |
 | `src/components/header.js` | 네비게이션 (Posts, About Me)                               |
 | `src/components/seo.js`    | OpenGraph/Twitter 메타 태그                                |
-| `src/templates/blog-post.js` | TOC 포함 — 스크롤 300px 이후 표시되는 sticky 목차 인라인 구현 |
+| `src/templates/blog-post.js` | 목차(h2까지)를 글 앞에 한 번 표시 |
 
 ### 코드 하이라이팅
 

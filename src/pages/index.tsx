@@ -43,10 +43,10 @@ const Home = ({ data }: PageProps<HomeData>) => {
             githubUrl={githubUrl}
             linkedInUrl={linkedInUrl}
           />
-          <h2 className={styles.sectionLabel}>Recent Posts</h2>
+          <h2 className={styles.sectionLabel}>Recent Articles</h2>
           <PostList posts={data.allMarkdownRemark.nodes} />
           <Link to="/blog" className={styles.moreLink}>
-            all posts →
+            all articles →
           </Link>
         </div>
       </div>
@@ -97,7 +97,8 @@ export const query = graphql`
         }
         frontmatter {
           title
-          date(formatString: "YY. M. D.")
+          subtitle
+          date(formatString: "MMM YYYY")
           rawDate: date
           status
         }

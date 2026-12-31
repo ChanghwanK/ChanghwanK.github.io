@@ -1,14 +1,10 @@
 ---
 title: "파드 하나의 변화가 메시 전체 Envoy에 반영되기까지"
+subtitle: "istiod에서 worker thread까지의 xDS 전달 경로"
 description: "파드 하나가 삭제될 때 그 변화가 istiod의 debounce와 push를 거쳐 xDS 메시지로 전달되고, sidecar의 Envoy가 worker thread까지 반영하는 경로를 공식 문서 기준으로 따라간다."
 date: 2026-10-04
 status: deploy
 thumbnail: ./thumbnail.png
-tags:
-  - Istio
-  - Envoy
-  - xDS
-  - Service Mesh
 ---
 
 > 이 글은 Istio 1.31, Kubernetes 1.33 이상을 기준으로 한다.

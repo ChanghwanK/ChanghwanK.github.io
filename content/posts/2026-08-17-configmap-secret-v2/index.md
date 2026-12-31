@@ -1,5 +1,6 @@
 ---
 title: "ConfigMap이랑 Secret, 왜 이렇게 따로 나눠놨을까"
+subtitle: "두 개의 API로 나뉜 이유와 설정값이 반영되는 시점"
 description: "ConfigMap과 Secret이 왜 두 개의 API로 쪼개져 있는지, env로 넣은 값은 왜 재시작 전엔 안 바뀌는지 하나씩 파본 기록"
 date: 2026-08-17
 status: deploy

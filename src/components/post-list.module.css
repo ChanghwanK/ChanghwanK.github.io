@@ -11,53 +11,50 @@
   text-align: center;
 }
 
-/* 구분선 없이 줄 간격만으로 글을 나눈다. 제목 한 줄이라 선이 있으면 목록보다 선이 먼저 읽힌다. */
+/* 제목, 부제, 날짜 순으로 작아지고 제목만 링크 색이다. 글과 글은 구분선 없이 간격으로 나눈다.
+   날짜를 오른쪽 끝에 두어, 제목이 짧아도 목록이 왼쪽으로 치우쳐 보이지 않게 한다. */
 .postLink {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 0.3rem 0;
-  color: inherit;
+  column-gap: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-prose);
+  font-size: 1.25rem;
+  /* 제목 크기로 키운 글자가 무거워 보이지 않게 본문(400)보다 얇게 쓴다. */
+  font-weight: 300;
+  line-height: 1.5;
   text-decoration: none;
-}
-
-.postLink:hover {
-  text-decoration: none;
-}
-
-.postTitle {
-  min-width: 0;
-  /* 글 본문의 링크와 같은 색·크기다. */
-  color: var(--text-link);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  /* 좁은 화면에서 한글 제목이 단어 중간에서 끊기지 않게 어절 단위로 줄을 바꾼다. */
+  /* 좁은 화면에서 한글이 단어 중간에서 끊기지 않게 어절 단위로 줄을 바꾼다. */
   word-break: keep-all;
+}
+
+/* 전역 a:hover가 링크 전체를 파랗게 바꾸므로 원래 색으로 되돌린다. hover 표시는 제목에만 준다. */
+.postLink:hover {
+  color: var(--text-prose);
+  text-decoration: none;
+}
+
+.subtitle {
+  grid-column: 1;
+  font-size: 1.0625rem;
+}
+
+/* 날짜와 읽는 시간은 보조 정보라 제목보다 작게 두고, 숫자 폭을 고정해 위아래 자릿수를 맞춘다. */
+.meta {
+  grid-area: 1 / 2;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 글 본문의 링크와 같은 색이다. */
+.postTitle {
+  color: var(--text-link);
 }
 
 .postLink:hover .postTitle {
   color: var(--text-link-hover);
   text-decoration: underline;
-}
-
-/* 날짜는 오른쪽 끝에 붙이고 자릿수를 고정폭으로 맞춰, 위아래 날짜의 끝선이 가지런하게 한다. */
-.date {
-  flex-shrink: 0;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* 읽는 시간은 제목에 딸린 보조 정보라 날짜와 같은 회색으로 둔다. 제목 hover 밑줄이 여기까지 이어지지 않게 끊는다. */
-.readingTime {
-  display: inline-block;
-  margin-left: 0.5rem;
-  color: var(--text-muted);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ─── Status Badge ──────────────────────────────────────────── */
@@ -74,16 +71,17 @@
 /* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 600px) {
   .postLink {
-    gap: 1rem;
+    display: block;
+    font-size: 1.0625rem;
   }
 
-  /* 본문 크기로 두면 짧은 제목에서도 읽는 시간만 다음 줄로 떨어진다. */
-  .postTitle {
-    font-size: 0.95rem;
+  .postTitle,
+  .subtitle,
+  .meta {
+    display: block;
   }
 
-  .date,
-  .readingTime {
-    font-size: 0.8rem;
+  .subtitle {
+    font-size: 1rem;
   }
 }

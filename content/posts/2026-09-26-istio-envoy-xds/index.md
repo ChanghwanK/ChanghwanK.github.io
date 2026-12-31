@@ -1,14 +1,10 @@
 ---
 title: "Istio Envoy와 xDS 전체 훑어보기"
+subtitle: "Envoy의 기본 개념과 Istio의 설정 전달 방식"
 description: "Envoy의 기본 개념(Listener, Route, Cluster, Endpoint)과 Istio가 xDS로 설정을 전달하는 방식(부트스트랩, ADS, SotW/Delta, ACK/NACK)을 정리한다."
 date: 2026-09-26
 status: deploy
 thumbnail: ./istio.png
-tags:
-  - Istio
-  - Envoy
-  - xDS
-  - Service Mesh
 ---
 
 이 포스트에서는 Istio의 Envoy에 대한 기초적인 개념과 Config를 이해하고 동작 원리를 정리해본다.
