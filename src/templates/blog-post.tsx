@@ -10,9 +10,10 @@ import * as styles from "./blog-post.module.css"
 interface BlogPostData {
   markdownRemark: {
     html: string
-    fields: { slug: string; readingMinutes: number }
+    fields: { slug: string }
     frontmatter: {
       title: string
+      subtitle: string | null
       date: string
       rawDate: string
       description: string | null
@@ -25,8 +26,7 @@ interface BlogPostData {
 
 const BlogPostTemplate = ({ data }: PageProps<BlogPostData>) => {
   const post = data.markdownRemark
-  const { title, description, date, rawDate } = post.frontmatter
-  const { readingMinutes } = post.fields
+  const { title, subtitle, date, rawDate } = post.frontmatter
 
   // 목차는 글의 구성을 미리 보여주는 용도라 ##와 ###까지 담고, ###는 한 단계 들여 쓴다.
   // 깊이를 바꾸려면 하단 GraphQL 쿼리의 tableOfContents(maxDepth)를 수정한다 (쿼리에는 상수 보간이 불가).
@@ -40,15 +40,13 @@ const BlogPostTemplate = ({ data }: PageProps<BlogPostData>) => {
           <SiteNav />
           <header className={styles.header}>
             <h1 className={styles.title}>{title}</h1>
-            {description && <h2 className={styles.subtitle}>{description}</h2>}
-
-            <div className={styles.meta}>
+            {/* description은 검색 결과용이라 길다. 화면에는 글 목록과 같은 짧은 부제를 쓴다. */}
+            <p className={styles.subtitle}>
+              {subtitle}{" "}
               <time className={styles.date} dateTime={rawDate}>
                 {date}
               </time>
-              <span aria-hidden="true">·</span>
-              <span>{readingMinutes}분</span>
-            </div>
+            </p>
           </header>
 
           {hasToc && (
@@ -100,11 +98,11 @@ export const query = graphql`
       html
       fields {
         slug
-        readingMinutes
       }
       frontmatter {
         title
-        date(formatString: "YYYY년 MM월 DD일")
+        subtitle
+        date(formatString: "YYYY.MM.DD")
         rawDate: date
         description
         thumbnail {
