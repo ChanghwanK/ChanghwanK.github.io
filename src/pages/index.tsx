@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Link, graphql } from "gatsby"
+import { graphql } from "gatsby"
 import type { HeadProps, PageProps } from "gatsby"
 import Layout from "../components/layout"
 import ProfileHeader from "../components/home/profile-header"
@@ -25,7 +25,7 @@ interface HomeData {
   }
 }
 
-// 홈은 프로필과 최근 글 몇 개만 싣고, 전체 글은 /blog에 둔다.
+// 홈은 프로필과 최근 글 몇 개만 싣고, 전체 글은 상단 메뉴의 Articles(/blog)에 둔다.
 // 개수는 쿼리의 limit과 같다. 페이지 쿼리는 변수를 받지 않아 상수를 쿼리 안에 넣을 수 없다.
 const Home = ({ data }: PageProps<HomeData>) => {
   const { authorName, authorTagline, authorIntro, githubUrl, linkedInUrl } =
@@ -45,9 +45,6 @@ const Home = ({ data }: PageProps<HomeData>) => {
           />
           <h2 className={styles.sectionLabel}>Recent Articles</h2>
           <PostList posts={data.allMarkdownRemark.nodes} />
-          <Link to="/blog" className={styles.moreLink}>
-            all articles →
-          </Link>
         </div>
       </div>
     </Layout>

@@ -1,40 +1,24 @@
-/* 소개 아래 여백. 그 아래 홈의 "Recent Articles" 제목이 최근 글 목록의 시작을 알린다. */
+/* 소개 아래 여백. 그 아래 홈의 "Recent Articles"가 최근 글 목록의 시작을 알린다. */
 .profile {
-  padding-bottom: 2.5rem;
+  margin-bottom: 3.5rem;
 }
 
-/* 아바타 옆에 블로그 이름을 붙이고, 소셜 아이콘은 오른쪽 끝(소개 문단의 오른쪽 끝선)에 둔다. */
 .topRow {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.75rem;
-}
-
-/* 소개 문단이 주인공이라 아바타는 작은 표식 크기로 둔다. */
-.avatar {
-  display: block;
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  margin: 0;
-  border: 1.5px solid var(--border-avatar);
-  border-radius: 50%;
-  object-fit: cover;
-  background-color: #ffffff;
 }
 
 /* 아이콘 칸(28px)은 클릭 영역이라 유지하되, 글리프(16px) 둘레 여백 6px을 음수 마진으로 상쇄해
    글리프 오른쪽 끝을 소개 문단의 오른쪽 끝선에 맞춘다. */
 .socialLinks {
   flex-shrink: 0;
-  margin-left: auto;
   margin-right: -6px;
 }
 
-/* 홈의 페이지 제목(h1)인 블로그 이름이다. 아바타와 함께 사이트의 표식 역할을 한다. */
+/* 제목과 한 줄 소개는 글 페이지의 제목·부제(blog-post.module.css .title, .subtitle)와 같은 모양이다. */
 .siteTitle {
-  min-width: 0;
   margin: 0;
   color: var(--text-h1);
   font-size: 2.125rem;
@@ -42,27 +26,18 @@
   line-height: 1.1;
 }
 
-/* 소개 문단의 제목이다. 본문과 같은 크기로 두고 굵기로만 위계를 만든다.
-   좁은 화면에서 두 줄로 꺾여도 마지막 어절만 홀로 남지 않게 줄 길이를 고르게 나눈다. */
-.introHeading {
-  margin: 0 0 0.25rem;
-  color: var(--text-h2);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  line-height: 1.7;
+.tagline {
+  margin: 0.375rem 0 2rem;
+  color: var(--text-display);
+  font-size: 1.5rem;
+  font-weight: 200;
+  line-height: 1.4;
   word-break: keep-all;
-  text-wrap: balance;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-/* 글 본문(blog-post.module.css .content)과 같은 크기·굵기로 맞춰, 홈과 글에서 같은 글자로 읽히게 한다. */
+/* 글 본문(blog-post.module.css .content)과 같은 크기·굵기·문단 간격으로 맞춰, 홈과 글에서 같은 글자로 읽히게 한다. */
 .introText {
-  margin: 0;
+  margin: 0 0 0.875rem;
   color: var(--text-body);
   font-size: 1.0625rem;
   font-weight: 400;
@@ -72,15 +47,15 @@
 
 @media (max-width: 600px) {
   .profile {
-    padding-bottom: 2.25rem;
-  }
-
-  .topRow {
-    margin-bottom: 1.25rem;
+    margin-bottom: 2.75rem;
   }
 
   .siteTitle {
-    /* 375px 화면에서 아바타·소셜 아이콘과 한 줄에 들어가는 크기다. */
-    font-size: 1.3rem;
+    font-size: 1.75rem;
+  }
+
+  .tagline {
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
   }
 }
