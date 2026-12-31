@@ -11,7 +11,7 @@ const LIGHT_CONFIG = {
   themeVariables: {
     fontFamily: FONT_FAMILY,
     fontSize: "15px",
-    background: "#fafafa", // --bg-page
+    background: "#fcfcfc", // --bg-page
     // 노드는 회색 바탕 위에서 구분되도록 흰색으로 띄운다.
     primaryColor: "#ffffff",
     primaryBorderColor: "#a2a9b1", // --border-accent
@@ -22,7 +22,7 @@ const LIGHT_CONFIG = {
     textColor: "#000000", // --text-prose
     clusterBkg: "#f1f3f5", // --bg-elevated
     clusterBorder: "#d4d4d4", // --border-strong
-    edgeLabelBackground: "#fafafa", // --bg-page
+    edgeLabelBackground: "#fcfcfc", // --bg-page
     noteBkgColor: "#e9ecef",
     noteBorderColor: "#d4d4d4",
     noteTextColor: "#000000",

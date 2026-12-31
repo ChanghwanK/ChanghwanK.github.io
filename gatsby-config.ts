@@ -152,7 +152,7 @@ const config: GatsbyConfig = {
         name: SITE_TITLE,
         short_name: `Gon'`,
         start_url: `/`,
-        background_color: `#fafafa`,
+        background_color: `#fcfcfc`,
         theme_color: `#7026b9`,
         display: `minimal-ui`,
         // 홈 아바타를 원형으로 자르고 모서리를 투명하게 한 파일. 네모 흰 배경은 어두운 탭에서 경계가 드러난다.
