@@ -52,8 +52,8 @@ const Home = ({ data }: PageProps<HomeData>) => {
   )
 }
 
-// 홈 설명은 짧은 소개(authorBio)를 쓴다. 화면의 자기소개(authorIntro)는 세 문단이라
-// 검색 결과 설명 길이(약 160자)를 크게 넘겨 잘린다.
+// 홈 설명은 짧은 소개(authorBio)를 쓴다. 화면의 자기소개(authorIntro)는
+// 검색 결과 설명 길이(약 160자)를 넘겨 잘린다.
 // siteMetadata.description을 쓰지 않는 이유: RSS 채널 설명과 404 등 설명 없는 페이지의 기본값으로도 쓰여
 // 홈 문구를 다듬을 때마다 그쪽까지 함께 바뀌기 때문이다.
 // 소개글의 \n은 화면 줄바꿈용이라 meta 태그에서는 공백 하나로 합친다.

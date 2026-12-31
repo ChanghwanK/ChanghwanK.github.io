@@ -27,13 +27,13 @@
   line-height: 1.1;
 }
 
-/* 글 본문(blog-post.module.css .content)과 같은 크기·굵기·문단 간격으로 맞춰, 홈과 글에서 같은 글자로 읽히게 한다. */
+/* 글 본문(17px, 400)보다 크고 가늘게 둔다. 홈의 소개는 짧아서 본문만큼 진하면 빽빽해 보인다. */
 .introText {
   margin: 0 0 0.875rem;
   color: var(--text-body);
-  font-size: 1.0625rem;
-  font-weight: 400;
-  line-height: 1.7;
+  font-size: 1.16875rem; /* 18.7px */
+  font-weight: 300;
+  line-height: 1.636; /* 30.6px */
   word-break: keep-all;
 }
 
