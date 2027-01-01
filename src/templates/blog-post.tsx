@@ -41,7 +41,9 @@ const BlogPostTemplate = ({ data }: PageProps<BlogPostData>) => {
             <h1 className={styles.title}>{title}</h1>
             {/* description은 검색 결과용이라 길다. 화면에는 글 목록과 같은 짧은 부제를 쓴다. */}
             <p className={styles.subtitle}>
-              {subtitle}{" "}
+              {subtitle && (
+                <span className={styles.subtitleText}>{subtitle}</span>
+              )}{" "}
               <time className={styles.date} dateTime={rawDate}>
                 {date}
               </time>
