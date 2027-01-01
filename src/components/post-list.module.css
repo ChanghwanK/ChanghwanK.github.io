@@ -21,7 +21,7 @@
   margin-bottom: 1.5rem;
   color: var(--text-prose);
   font-size: 1.125rem; /* 18px */
-  /* 제목 크기로 키운 글자가 무거워 보이지 않게 본문(400)보다 얇게 쓴다. */
+  /* 글 본문(blog-post.module.css .content)과 같은 굵기다. */
   font-weight: 250;
   line-height: 1.5;
   text-decoration: none;

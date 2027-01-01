@@ -57,7 +57,7 @@
   font-family: var(--font-sans);
   line-height: 1.7; /* 28.9px */
   font-size: 1.0625rem; /* 17px */
-  font-weight: 300;
+  font-weight: 250;
   color: var(--text-prose);
   word-break: keep-all;
 }

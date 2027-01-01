@@ -27,12 +27,12 @@
   line-height: 1.1;
 }
 
-/* 글 본문(blog-post.module.css .content)과 지금은 같은 크기지만 두 값은 따로 정한다. */
+/* 글 본문(blog-post.module.css .content)과 지금은 같은 크기·굵기지만 두 곳의 값은 따로 정한다. */
 .introText {
   margin: 0 0 0.875rem;
   color: var(--text-body);
   font-size: 1.0625rem; /* 17px */
-  font-weight: 300;
+  font-weight: 250;
   line-height: 1.7; /* 28.9px */
   word-break: keep-all;
 }
