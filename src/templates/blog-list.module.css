@@ -6,15 +6,14 @@
   padding: 3rem 1.5rem 5rem;
 }
 
-/* 읽는 글이 아니라 훑는 목록이라 본문 폭(--size-column)보다 조금 넓게 쓰고 화면 가운데에 둔다. */
 .container {
-  max-width: 780px;
+  max-width: var(--size-column);
   margin: 0 auto;
 }
 
-/* 홈의 "Articles" 소제목과 같은 모양이다. */
+/* 홈의 "Articles" 소제목과 같은 굵기다. 위 여백은 이름 줄(site-name.module.css .bar)의 아래 여백과 겹쳐 더 큰 이 값이 간격이 된다. */
 .title {
-  margin: 0 0 1.5rem;
+  margin: 5.5rem 0 1.5rem;
   color: var(--text-h2);
   font-size: 1.5rem;
   font-weight: 200;
@@ -25,5 +24,9 @@
 @media (max-width: 600px) {
   .darkPage {
     padding: 2rem 1.25rem 4.5rem;
+  }
+
+  .title {
+    margin-top: 3.5rem;
   }
 }

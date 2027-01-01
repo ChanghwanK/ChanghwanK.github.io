@@ -10,8 +10,8 @@
     "Liberation Mono", "Courier New", "Pretendard Variable", monospace;
   --line-height-normal: 1.5;
   --size-content: 760px;
-  /* 홈과 글 본문이 함께 쓰는 폭. 글 목록(/blog)은 따로 정한다(blog-list.module.css). */
-  --size-column: 708px;
+  /* 홈, 글 목록(/blog), 글 본문이 함께 쓰는 폭. 같은 값이라 페이지를 오가도 왼쪽 시작선이 그대로다. */
+  --size-column: 660px;
 
   /* 옅은 회색 바탕 위에 더 진한 회색 요소로 깊이를 구분한다. */
   --bg-page: #fcfcfc;
