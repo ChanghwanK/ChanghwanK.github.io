@@ -55,9 +55,8 @@
 /* ─── Content (prose) ────────────────────────────────────────── */
 .content {
   font-family: var(--font-sans);
-  /* 크기·굵기·줄 높이는 홈 자기소개(profile-header.module.css .introText)와 같은 값이다. 한쪽을 바꾸면 함께 바꾼다. */
-  line-height: 1.7; /* 30.6px */
-  font-size: 1.125rem; /* 18px */
+  line-height: 1.7; /* 28.9px */
+  font-size: 1.0625rem; /* 17px */
   font-weight: 300;
   color: var(--text-prose);
   word-break: keep-all;
