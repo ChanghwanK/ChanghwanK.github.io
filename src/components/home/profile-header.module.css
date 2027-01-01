@@ -1,6 +1,6 @@
 /* 소개 아래 여백. 그 아래 홈의 "Articles"가 글 목록의 시작을 알린다. */
 .profile {
-  margin-bottom: 3.5rem;
+  margin-bottom: 5.5rem;
 }
 
 .topRow {
@@ -18,22 +18,22 @@
   margin-right: -6px;
 }
 
-/* 홈에서 가장 크고 굵은 글자다. */
+/* 홈에서 가장 큰 글자다. 굵기는 "Articles"(src/pages/index.module.css .sectionLabel)와 같다. */
 .siteTitle {
   margin: 0;
   color: var(--text-h1);
-  font-size: 2.375rem; /* 38px */
-  font-weight: 600;
+  font-size: 1.75rem; /* 28px */
+  font-weight: 200;
   line-height: 1.1;
 }
 
-/* 글 본문(blog-post.module.css .content)과 같은 크기·굵기·줄 높이다. 한쪽을 바꾸면 함께 바꾼다. */
+/* 글 본문(blog-post.module.css .content)과 지금은 같은 크기지만 두 값은 따로 정한다. */
 .introText {
   margin: 0 0 0.875rem;
   color: var(--text-body);
-  font-size: 1.125rem; /* 18px */
+  font-size: 1.0625rem; /* 17px */
   font-weight: 300;
-  line-height: 1.7; /* 30.6px */
+  line-height: 1.7; /* 28.9px */
   word-break: keep-all;
 }
 
