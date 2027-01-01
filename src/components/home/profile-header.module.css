@@ -18,7 +18,7 @@
   margin-right: -6px;
 }
 
-/* 홈에서 가장 크고 굵은 글자다. 360px 화면에서도 소셜 아이콘과 한 줄에 들어간다. */
+/* 크기는 "Articles"(src/pages/index.module.css .sectionLabel)와 같고 더 굵다. 360px 화면에서도 소셜 아이콘과 한 줄에 들어간다. */
 .siteTitle {
   margin: 0;
   color: var(--text-h1);
