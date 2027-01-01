@@ -20,9 +20,9 @@
   column-gap: 2rem;
   margin-bottom: 1.5rem;
   color: var(--text-prose);
-  font-size: 1.25rem;
+  font-size: 1.125rem; /* 18px */
   /* 제목 크기로 키운 글자가 무거워 보이지 않게 본문(400)보다 얇게 쓴다. */
-  font-weight: 300;
+  font-weight: 250;
   line-height: 1.5;
   text-decoration: none;
   /* 좁은 화면에서 한글이 단어 중간에서 끊기지 않게 어절 단위로 줄을 바꾼다. */
@@ -37,13 +37,13 @@
 
 .subtitle {
   grid-column: 1;
-  font-size: 1.0625rem;
+  font-size: 1rem; /* 16px */
 }
 
 /* 날짜는 보조 정보라 제목보다 작게 두고, 숫자 폭을 고정해 위아래 자릿수를 맞춘다. */
 .date {
   grid-area: 1 / 2;
-  font-size: 0.9375rem;
+  font-size: 0.875rem; /* 14px */
   font-variant-numeric: tabular-nums;
 }
 
@@ -79,9 +79,5 @@
   .subtitle,
   .date {
     display: block;
-  }
-
-  .subtitle {
-    font-size: 1rem;
   }
 }
