@@ -3,7 +3,7 @@
 .darkPage {
   min-height: 100vh;
   background: var(--bg-page);
-  padding: 5rem 1.5rem 5rem;
+  padding: 10rem 1.5rem 5rem;
 }
 
 .container {
@@ -37,7 +37,7 @@
 .sectionLabel {
   margin: 0;
   color: var(--text-h2);
-  font-size: 1.5rem;
+  font-size: 1.125rem; /* 18px */
   font-weight: 200;
   line-height: 1.4;
 }
@@ -45,10 +45,6 @@
 /* ─── Responsive ─────────────────────────────────────────────── */
 @media (max-width: 600px) {
   .darkPage {
-    padding: 3rem 1.25rem 4.5rem;
-  }
-
-  .sectionLabel {
-    font-size: 1.25rem;
+    padding: 5.5rem 1.25rem 4.5rem;
   }
 }
