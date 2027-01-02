@@ -578,6 +578,12 @@
   list-style: none;
 }
 
+/* 맨 바깥 목록에만 세로 막대를 그어 목차가 한 덩어리로 보이게 한다. */
+.toc > ul {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--text-body);
+}
+
 .toc li {
   margin: 0;
   line-height: 1.7;
